@@ -49,13 +49,13 @@ describe('user-register (POST /register)', () => {
     await register(request, reply)
 
     expect(reply.status).toHaveBeenCalledWith(400)
-    expect(reply.send).toHaveBeenCalledWith({ message: 'Passwords Do Not Match' })
+    expect(reply.send).toHaveBeenCalledWith(expect.objectContaining({ code: 'PASSWORDS_DO_NOT_MATCH' }))
     expect(prismaMockFindUnique).toHaveBeenCalledTimes(0)
     expect(bcryptMock).toHaveBeenCalledTimes(0)
     expect(prismaMockCreate).toHaveBeenCalledTimes(0)
   })
 
-  it('should return 400 Email Already Exists', async () => {
+  it('should return 400 Email already exists', async () => {
     const reply = {
       status: vi.fn().mockReturnThis(),
       send: vi.fn(),
@@ -80,7 +80,7 @@ describe('user-register (POST /register)', () => {
     await register(request, reply)
 
     expect(reply.status).toHaveBeenCalledWith(400)
-    expect(reply.send).toHaveBeenCalledWith({ message: 'Email Already Exists' })
+    expect(reply.send).toHaveBeenCalledWith(expect.objectContaining({ code: 'EMAIL_ALREADY_EXISTS' }))
     expect(prismaMockFindUnique).toHaveBeenCalledTimes(1)
     expect(bcryptMock).toHaveBeenCalledTimes(0)
     expect(prismaMockCreate).toHaveBeenCalledTimes(0)

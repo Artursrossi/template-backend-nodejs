@@ -19,10 +19,14 @@ export const registerBodySchema = z.object({
 })
 
 export async function register(request: FastifyRequest, reply: FastifyReply) {
+  /* Parse request body */
   const { name, email, password, repeatPassword } = registerBodySchema.parse(request.body)
 
-  if (password !== repeatPassword) return reply.status(400).send({ message: 'Passwords Do Not Match' })
+  /* Check passwords match */
+  if (password !== repeatPassword)
+    return reply.status(400).send({ code: 'PASSWORDS_DO_NOT_MATCH', message: 'Passwords do not match' })
 
+  /* Verify if email already exists */
   const duplicatedEmail = await prisma.users.findUnique({
     where: {
       email,
@@ -31,10 +35,12 @@ export async function register(request: FastifyRequest, reply: FastifyReply) {
       id: true,
     },
   })
-  if (duplicatedEmail) return reply.status(400).send({ message: 'Email Already Exists' })
+  if (duplicatedEmail) return reply.status(400).send({ code: 'EMAIL_ALREADY_EXISTS', message: 'Email already exists' })
 
+  /* Generate password hash */
   const hash = await bcrypt.hash(password, 12)
 
+  /* Create user */
   await prisma.users.create({
     data: {
       name,
@@ -49,7 +55,8 @@ export async function register(request: FastifyRequest, reply: FastifyReply) {
 export const registerResponseSchema = {
   ...defaultResponseSchema,
   400: z.object({
-    message: z.enum(['Data Parse Error', 'Passwords Do Not Match', 'Email Already Exists']),
+    code: z.string(),
+    message: z.string(),
     errors: z.record(z.string(), z.array(z.string())).optional(),
   }),
   201: z.object({

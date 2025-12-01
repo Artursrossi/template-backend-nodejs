@@ -28,6 +28,7 @@ await app.register(fastifyRateLimit, {
   global: true,
   max: 50,
   timeWindow: 1000 * 30, // 30 segundos
+  allowList: ['127.0.0.1'],
 })
 
 app.setValidatorCompiler(validatorCompiler)
