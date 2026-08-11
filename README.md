@@ -1,3 +1,5 @@
+
+
 <p align="center">
     <img src="https://github.com/Artursrossi/template-backend-nodejs/blob/main/readme-logo.svg" align="center" width="30%">
 </p>
@@ -123,9 +125,17 @@ Before getting started with template-backend-nodejs, ensure your runtime environ
 
 ### Configuration
 
-Set the environment variables by creating a .env file using .env.example
+Create a `.env` file in the project root with the following variables:
 
-Generate a random string for the JWT_SECRET variable by the following command:
+```env
+NODE_ENV=development
+DATABASE_URL="postgresql://artur:Teste123!@#@localhost:1209/template"
+JWT_SECRET="your_generated_secret"
+APP_BASE_URL="http://localhost:3333"
+PORT=3333
+```
+
+Generate a random string for the `JWT_SECRET` variable by running the following command:
 **Using `nodejs`** &nbsp; [<img align="center" src="https://img.shields.io/badge/node.js-339933.svg?style={badge_style}&logo=Node.js&logoColor=white" />](https://nodejs.org/)
 
 ```bash
